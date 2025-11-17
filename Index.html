@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras e Simulado de Enfermagem</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* Estilos adicionais para melhor visualização (opcional) */
+        .quiz-controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔬 Enfermagem Pro: Calculadoras e Simulado</h1>
+    </header>
+
+    <div class="container">
+
+        <section id="gotejamento" class="module-section">
+            <h2>💧 1. Calculadora de Gotejamento</h2>
+            <div class="input-group">
+                <label for="volume">Volume Total (mL):</label>
+                <input type="number" id="volume" value="500" min="1" required>
+            </div>
+            <div class="input-group">
+                <label for="tempo">Tempo de Infusão (horas):</label>
+                <input type="number" id="tempo" value="6" min="1" required>
+            </div>
+            <button class="button primary-button" onclick="calcularGotejamento()">Calcular Gotejamento</button>
+            <div id="resultado" class="result-box">
+                Insira os valores e clique em calcular.
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="dosagem" class="module-section">
+            <h2>💊 2. Calculadora de Diluição/Dosagem</h2>
+            <p style="font-size: 0.9em; font-style: italic; color: #6c757d;">(Regra de Três: Prescrito / Disponível = Volume a Aspirar)</p>
+            
+            <h3>Informações do Medicamento</h3>
+            <div class="input-group">
+                <label for="disponivel_mg">Disponível no Frasco (mg):</label>
+                <input type="number" id="disponivel_mg" value="1000" min="0.1" required>
+            </div>
+            <div class="input-group">
+                <label for="disponivel_ml">Disponível no Frasco (mL):</label>
+                <input type="number" id="disponivel_ml" value="5" min="0.1" required>
+            </div>
+            
+            <h3>Prescrição</h3>
+            <div class="input-group">
+                <label for="prescrito_mg">Prescrito para o Paciente (mg):</label>
+                <input type="number" id="prescrito_mg" value="250" min="0.1" required>
+            </div>
+            
+            <button class="button primary-button" onclick="calcularDosagem()">Calcular Volume a Aspirar</button>
+            
+            <div id="resultado-dosagem" class="result-box">
+                Insira os valores e clique em calcular.
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="balanco-hidrico" class="module-section bh-section">
+            <h2>⚖️ 3. Calculadora de Balanço Hídrico (BH)</h2>
+            <p class="bh-example-box">
+                **Lembrete Clínico:** Balanço Hídrico (BH) = Total de Ingestas - Total de Eliminações.
+            </p>
+
+            <div class="bh-grid">
+                
+                <div class="bh-column ingestas-column">
+                    <h3>INGESTAS (Entradas)</h3>
+                    <div class="input-group bh-next-question">
+                        <label for="ev">Endovenosa (EV) (mL):</label>
+                        <input type="number" id="ev" value="1500" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="vo">Via Oral (VO) (mL):</label>
+                        <input type="number" id="vo" value="300" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="sng">Sonda Nasogástrica (SNG) (mL):</label>
+                        <input type="number" id="sng" value="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="outras_ingestas">Outras Ingestas (mL):</label>
+                        <input type="number" id="outras_ingestas" value="100" min="0">
+                    </div>
+                    <div id="total-ingestas-display" class="bh-total" style="color: #007bff;">Total Ingestas: 1900 mL</div>
+                </div>
+
+                <div class="bh-column eliminacoes-column">
+                    <h3>ELIMINAÇÕES (Saídas)</h3>
+                    <div class="input-group">
+                        <label for="diurese">Diurese (mL):</label>
+                        <input type="number" id="diurese" value="1200" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="drenos">Drenos/Sondas (mL):</label>
+                        <input type="number" id="drenos" value="200" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="vomitos">Vômitos/Aspirações (mL):</label>
+                        <input type="number" id="vomitos" value="150" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="outras_eliminacoes">Outras Eliminações (mL):</label>
+                        <input type="number" id="outras_eliminacoes" value="50" min="0">
+                    </div>
+                    <div id="total-eliminacoes-display" class="bh-total" style="color: #dc3545;">Total Eliminações: 1600 mL</div>
+                </div>
+            </div>
+
+            <button class="button primary-button bh-button" onclick="calcularBalançoHidrico()">Calcular Balanço Hídrico Final</button>
+            <div id="resultado-bh" class="result-box" style="margin-top: 20px;">
+                O Balanço Hídrico será exibido aqui.
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="adicionais" class="module-section">
+            <h2>➕ 4. Calculadoras Adicionais</h2>
+
+            <h3>Dose Pediátrica (mg)</h3>
+            <div class="input-group">
+                <label for="dose-recomendada">Dose Recomendada (mg/Kg):</label>
+                <input type="number" id="dose-recomendada" value="15" min="0.1">
+            </div>
+            <div class="input-group">
+                <label for="peso-crianca">Peso da Criança (Kg):</label>
+                <input type="number" id="peso-crianca" value="10" min="0.1">
+            </div>
+            <button class="button control-button" onclick="calcularDosePediatrica()">Calcular Dose Total</button>
+            <div id="resultado-pediatrica" class="result-box"></div>
+            
+            <br>
+            <hr>
+
+            <h3>Cálculo de Insulina (mL)</h3>
+            <div class="input-group">
+                <label for="unidades-prescritas">Unidades Prescritas (U):</label>
+                <input type="number" id="unidades-prescritas" value="40" min="1">
+            </div>
+            <div class="input-group">
+                <label for="unidades-ml">Concentração do Frasco (U/mL):</label>
+                <input type="number" id="unidades-ml" value="100" min="1">
+            </div>
+            <button class="button control-button" onclick="calcularInsulina()">Calcular Volume de Insulina</button>
+            <div id="resultado-insulina" class="result-box"></div>
+
+            <br>
+            <hr>
+
+            <h3>Conversão de Unidades (g, mg, mcg)</h3>
+            <div style="display: flex; gap: 10px; align-items: flex-end;">
+                <div class="input-group conversion-group" style="flex: 1;">
+                    <label for="valor-converter">Valor:</label>
+                    <input type="number" id="valor-converter" value="1" min="0.001">
+                </div>
+                <div class="input-group conversion-group" style="flex: 1;">
+                    <label for="unidade-origem">De:</label>
+                    <select id="unidade-origem" onchange="converterUnidades()">
+                        <option value="g">Gramas (g)</option>
+                        <option value="mg" selected>Miligramas (mg)</option>
+                        <option value="mcg">Microgramas (mcg)</option>
+                    </select>
+                </div>
+                <span style="font-size: 1.5em; padding-bottom: 5px;">→</span>
+                <div class="input-group conversion-group" style="flex: 1;">
+                    <label for="unidade-destino">Para:</label>
+                    <select id="unidade-destino" onchange="converterUnidades()">
+                        <option value="g">Gramas (g)</option>
+                        <option value="mg">Miligramas (mg)</option>
+                        <option value="mcg" selected>Microgramas (mcg)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="resultado-conversao" class="result-box" style="margin-top: 10px;"></div>
+
+        </section>
+
+        <hr>
+
+        <section id="flashcards" class="module-section flashcard-section">
+            <h2>💡 5. Flashcards de Enfermagem (100 Conceitos)</h2>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="card-category">Filtrar por Categoria:</label>
+                <select id="card-category" onchange="filtrarCards(this.value)">
+                    <option value="Todos os Conceitos">Todos os Conceitos</option>
+                    <option value="Anatomia/Fisiologia">Anatomia/Fisiologia</option>
+                    <option value="Patologia">Patologia</option>
+                    <option value="Sinais Vitais">Sinais Vitais</option>
+                    <option value="Terminologia">Terminologia</option>
+                    <option value="Farmacologia">Farmacologia</option>
+                    <option value="Procedimentos">Procedimentos</option>
+                    <option value="Fundamentos">Fundamentos</option>
+                    <option value="SUS/Legislação">SUS/Legislação</option>
+                    <option value="Biossegurança">Biossegurança</option>
+                </select>
+            </div>
+
+            <div id="flashcard-wrapper" onclick="virarCard()">
+                <div id="flashcard" class="flashcard-box">
+                    <div class="card-face card-front">
+                        <h3>Pergunta</h3>
+                        <p id="card-question">Carregando...</p>
+                        <p style="font-size: 0.8em; margin-top: 15px;">(Clique para ver a resposta)</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3>Resposta</h3>
+                        <p id="card-answer">Carregando...</p>
+                        <p style="font-size: 0.8em; margin-top: 15px;">(Clique para voltar)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-controls">
+                <button class="button control-button" onclick="embaralhar()">Embaralhar</button>
+                <button class="button primary-button" onclick="proximoCard(event)">Próximo Conceito</button>
+            </div>
+            
+        </section>
+
+        <hr>
+
+        <section id="simulado" class="module-section quiz-container">
+            <h2>📝 6. Simulado Rápido de 100 Questões</h2>
+            
+            <div class="quiz-status">
+                <span>Questão: <span id="current-question-index">0</span> / <span id="total-questions">100</span></span>
+                <span>Pontuação: <span id="score">0</span></span>
+            </div>
+            
+            <div id="question-area">
+                <p id="question-text" style="font-size: 1.2em; font-weight: bold;">Clique em Iniciar Simulado!</p>
+                
+                <div id="options-container" class="options-grid">
+                    </div>
+                
+                <div id="feedback-message" class="feedback-box">
+                    </div>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="next-button" class="button primary-button" disabled>
+                    Iniciar Simulado
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Enfermagem Pro - Desenvolvimento para Estudos.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
